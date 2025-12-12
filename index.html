@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Поздравляю</title>
+<!-- Подключение шрифта для красивого текста -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet" />
+<style>
+  body {
+    font-family: 'Pacifico', cursive, Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe4e1, #ffd700);
+    margin: 0;
+    padding: 20px;
+    color: #333;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Звездное небо */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: transparent;
+    background-image: 
+      radial-gradient(white 1px, transparent 1px),
+      radial-gradient(white 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: twinkle 20s linear infinite;
+    z-index: -1;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { background-position: 0 0, 25px 25px; }
+    50% { background-position: 25px 25px, 0 0; }
+  }
+
+  h1 {
+    font-size: 3em;
+    color: #d2691e;
+    text-align: center;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  p {
+    font-size: 1.2em;
+    max-width: 800px;
+    margin: 0 auto 30px auto;
+    line-height: 1.5;
+    text-align: center;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  .section {
+    margin: 40px 0;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 2em;
+    color: #b22222;
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+    animation: slideIn 1s forwards;
+  }
+
+  h2::after {
+    content: "";
+    display: block;
+    height: 3px;
+    background: #b22222;
+    width: 50%;
+    margin: 0 auto;
+    border-radius: 2px;
+    margin-top: 10px;
+    animation: underline 2s ease-in-out;
+  }
+
+  @keyframes underline {
+    0% { width: 0; }
+    100% { width: 50%; }
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .photos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+    .photo {
+    flex: 1 1 300px;
+    max-width: 300px; /* Ограничение ширины для каждого фото */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+  .photo:hover, .video-container:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+
+  video {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Анимация появления элементов */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s forwards;
+  }
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Стиль для кнопки */
+  .button-container {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .celebrate-btn {
+    background-color: #ff69b4;
+    color: #fff;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: background-color 0.3s, transform 0.3s;
+  }
+
+  .celebrate-btn:hover {
+    background-color: #ff1493;
+    transform: scale(1.05);
+  }
+
+  /* Анимация для кнопки при появлении */
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+  }
+
+  .bounce {
+    animation: bounce 2s infinite;
+  }
+</style>
+</head>
+<body>
+
+<h1>С Днем Рождения!</h1>
+<p class="fade-in" style="animation-delay: 0.5s;">Пусть этот день будет наполнен радостью, улыбками и теплом близких! Желаю тебе крепкого здоровья, исполнения желаний и много приятных сюрпризов!</p>
+
+<div class="section">
+  <h2 class="fade-in" style="animation-delay: 1s;">Фото</h2>
+  <div class="photos">
+    <div class="photo fade-in" style="animation-delay: 1.2s;">
+      <img src="IMG_20251208_212917.jpg" alt="Праздничное фото 1" />
+    </div>
+    <div class="photo fade-in" style="animation-delay: 1.4s;">
+      <img src="IMG-20230525-WA0003.jpg" alt="Праздничное фото 2" />
+    </div>
+    <div class="photo fade-in" style="animation-delay: 1.6s;">
+      <img src="IMG-20230525-WA0004.jpg" alt="Праздничное фото 3" />
+    </div>
+  </div>
+  
+  <div class="section">
+    <h2 class="fade-in" style="animation-delay: 2s;">Памятные видео</h2>
+    <div class="videos">
+      <div class="video-container fade-in" style="animation-delay: 2.2s;">
+        <video controls>
+          <source src="vid-20251202-095144_ZiyR6T4Z.mp4" type="video/mp4" />
+          Ваш браузер не поддерживает видео.
+        </video>
+      </div>
+      <div class="video-container fade-in" style="animation-delay: 2.4s;">
+        <video controls>
+          <source src="VID_20251212_160735.mp4" type="video/mp4" />
+          Ваш браузер не поддерживает видео.
+        </video>
+      </div>
+    </div>
+  </div>
+  
+  <div class="section">
+    <h2 class="fade-in" style="animation-delay: 2.8s;">Пусть сбудутся все мечты!</h2>
+    <p class="fade-in" style="animation-delay: 3s;">Пусть каждый день приносит радость, успехи и вдохновение. Счастья тебе и любви!</p>
+  </div>
+  
+  <!-- Финальный раздел с кнопкой -->
+  <div class="button-container fade-in" style="animation-delay: 3.5s;">
+    <button class="celebrate-btn bounce" onclick="alert('Как можно чаще улыбайся – ведь, у тебя очень красивая и прекрасная улыбка!')">Подарить улыбку</button>
+  </div>
+  
+  </body>
+  </html>
